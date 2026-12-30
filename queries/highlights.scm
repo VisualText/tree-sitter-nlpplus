@@ -68,6 +68,9 @@
 ; G("x"), L("x"), N("x"), S("x"), X("x"), P("x")
 (variable_scope) @variable.builtin
 
+; The name in L.con and N2.pos
+(variable_name) @property
+
 (function_definition
   name: (identifier) @function)
 

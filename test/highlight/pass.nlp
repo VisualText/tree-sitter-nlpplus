@@ -9,6 +9,11 @@
 #            ^ variable.builtin
 #              ^ string.special
 #                       ^ number
+  L.con = N2.$text;
+# ^ variable.builtin
+#   ^ property
+#         ^ variable.builtin
+#            ^ property
   single();
 # ^ function.builtin
   mytag(1);

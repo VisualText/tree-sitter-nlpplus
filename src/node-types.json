@@ -1845,7 +1845,7 @@
     "fields": {
       "arguments": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "argument_list",
@@ -1899,6 +1899,20 @@
           },
           {
             "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "variable_name",
             "named": true
           }
         ]
@@ -2070,6 +2084,10 @@
     "named": false
   },
   {
+    "type": ".",
+    "named": false
+  },
+  {
     "type": "/",
     "named": false
   },
@@ -2192,6 +2210,10 @@
   },
   {
     "type": "symbol",
+    "named": true
+  },
+  {
+    "type": "variable_name",
     "named": true
   },
   {
