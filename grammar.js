@@ -182,7 +182,7 @@ export default grammar({
 
     function_definition: ($) =>
       seq(
-        field('name', $.identifier),
+        field('name', choice($.identifier, alias($._numbered_scope, $.identifier))),
         field('parameters', $.parameter_list),
         field('body', $.block),
       ),
@@ -239,22 +239,44 @@ export default grammar({
 
     // G("x") global, L("x") local, N("x", 2) rule element, S("x") suggested
     // node, X("x") context node, P("x") pass; an optional [index] for arrays.
+    // Dot notation says the same: L.x, N2.x for N("x", 2), L."two words", and
+    // N2 alone for N(2). Only N and X take a number.
     variable: ($) =>
-      prec(
-        PREC.call,
-        seq(
-          field('scope', alias(choice('G', 'g', 'L', 'l', 'N', 'n', 'S', 's', 'X', 'x', 'P', 'p'), $.variable_scope)),
-          field('arguments', $.argument_list),
-          optional(seq('[', optional(field('index', $._expression)), ']')),
+      choice(
+        prec(
+          PREC.call,
+          seq(
+            field('scope', alias(choice('G', 'g', 'L', 'l', 'N', 'n', 'S', 's', 'X', 'x', 'P', 'p'), $.variable_scope)),
+            choice(field('arguments', $.argument_list), $._dot_name),
+            optional($._index),
+          ),
+        ),
+        // Below a call, so that N2(1) is a call to a function named N2.
+        prec.right(
+          PREC.postfix,
+          seq(
+            field('scope', alias($._numbered_scope, $.variable_scope)),
+            optional($._dot_name),
+            optional($._index),
+          ),
         ),
       ),
+
+    _index: ($) => seq('[', optional(field('index', $._expression)), ']'),
+
+    _numbered_scope: (_) => /[NnXx]\d+/,
+
+    _dot_name: ($) => seq('.', field('name', choice($.variable_name, $.string))),
+
+    // Names with a space or punctuation are quoted, except the $ of $text.
+    variable_name: (_) => token.immediate(/[$\p{L}_][\p{L}\p{M}\p{N}_$]*/),
 
     call_expression: ($) =>
       prec(
         PREC.call,
         seq(
           optional(seq(field('scope', $.identifier), '::')),
-          field('function', $.identifier),
+          field('function', choice($.identifier, alias($._numbered_scope, $.identifier))),
           field('arguments', $.argument_list),
         ),
       ),

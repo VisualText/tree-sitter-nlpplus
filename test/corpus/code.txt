@@ -55,6 +55,71 @@ s("g") = 1;
     (section_end)))
 
 ==================
+Dot notation
+==================
+
+@CODE
+G.a = L."from value";
+N2.pos = N.$text;
+X3."two words" = N2;
+G.arr[0] = N2.list[G.i];
+G.if++;
+N2(1);
+@@CODE
+
+---
+
+(source_file
+  (code_section
+    (section_start)
+    (expression_statement
+      (assignment_expression
+        (variable
+          (variable_scope)
+          (variable_name))
+        (variable
+          (variable_scope)
+          (string))))
+    (expression_statement
+      (assignment_expression
+        (variable
+          (variable_scope)
+          (variable_name))
+        (variable
+          (variable_scope)
+          (variable_name))))
+    (expression_statement
+      (assignment_expression
+        (variable
+          (variable_scope)
+          (string))
+        (variable
+          (variable_scope))))
+    (expression_statement
+      (assignment_expression
+        (variable
+          (variable_scope)
+          (variable_name)
+          (number))
+        (variable
+          (variable_scope)
+          (variable_name)
+          (variable
+            (variable_scope)
+            (variable_name)))))
+    (expression_statement
+      (update_expression
+        (variable
+          (variable_scope)
+          (variable_name))))
+    (expression_statement
+      (call_expression
+        (identifier)
+        (argument_list
+          (number))))
+    (section_end)))
+
+==================
 Array index
 ==================
 
