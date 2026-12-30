@@ -354,6 +354,96 @@ while (L("n") > 0) {
     (section_end)))
 
 ==================
+For, break and continue
+==================
+
+@CODE
+for (L("i") = 0; L("i") < 3; L("i")++) {
+  if (L("i"))
+    continue;
+  break;
+}
+for (;;)
+  break;
+@@CODE
+
+---
+
+(source_file
+  (code_section
+    (section_start)
+    (for_statement
+      (assignment_expression
+        (variable
+          (variable_scope)
+          (argument_list
+            (string)))
+        (number))
+      (binary_expression
+        (variable
+          (variable_scope)
+          (argument_list
+            (string)))
+        (number))
+      (update_expression
+        (variable
+          (variable_scope)
+          (argument_list
+            (string))))
+      (block
+        (if_statement
+          (parenthesized_expression
+            (variable
+              (variable_scope)
+              (argument_list
+                (string))))
+          (continue_statement))
+        (break_statement)))
+    (for_statement
+      (break_statement))
+    (section_end)))
+
+==================
+For, break and continue are plain words in rules
+==================
+
+@RULES
+_x <- for break [s] continue @@
+_y <- _xWILD [one match=(for break continue)] @@
+
+---
+
+(source_file
+  (rules_section
+    (section_start)
+    (rule
+      (rule_element
+        (node_name))
+      (rule_element
+        (identifier))
+      (rule_element
+        (identifier)
+        (modifiers
+          (modifier
+            (identifier))))
+      (rule_element
+        (identifier)))
+    (rule
+      (rule_element
+        (node_name))
+      (rule_element
+        (node_name)
+        (modifiers
+          (modifier
+            (identifier))
+          (modifier
+            (identifier)
+            (modifier_list
+              (identifier)
+              (identifier)
+              (identifier))))))))
+
+==================
 Return
 ==================
 
