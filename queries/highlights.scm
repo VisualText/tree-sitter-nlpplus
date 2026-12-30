@@ -57,6 +57,12 @@
 
 "while" @keyword.repeat
 
+"for" @keyword.repeat
+
+"break" @keyword.repeat
+
+"continue" @keyword.repeat
+
 "return" @keyword.return
 
 ; G("x"), L("x"), N("x"), S("x"), X("x"), P("x")
