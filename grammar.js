@@ -196,6 +196,9 @@ export default grammar({
         $.block,
         $.if_statement,
         $.while_statement,
+        $.for_statement,
+        $.break_statement,
+        $.continue_statement,
         $.return_statement,
         $.empty_statement,
       ),
@@ -218,6 +221,25 @@ export default grammar({
 
     while_statement: ($) =>
       seq('while', field('condition', $._expression), field('body', $._statement)),
+
+    // Engine 5.1.7. Each of the three parts may be left out.
+    for_statement: ($) =>
+      seq(
+        'for',
+        '(',
+        optional(field('initializer', $._expression)),
+        ';',
+        optional(field('condition', $._expression)),
+        ';',
+        optional(field('update', $._expression)),
+        ')',
+        field('body', $._statement),
+      ),
+
+    // Unlike other statements, these need their semicolon.
+    break_statement: (_) => seq('break', ';'),
+
+    continue_statement: (_) => seq('continue', ';'),
 
     return_statement: ($) =>
       prec.right(seq('return', optional($._expression), optional(';'))),
